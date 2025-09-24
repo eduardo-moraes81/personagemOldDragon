@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Distribuir Atributos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Distribua seus Atributos</h1>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        <p>Suas rolagens foram: <strong>{{ rolagens|join(', ') }}</strong></p>
+        
+        <div class="warning">Aviso: Por favor, atribua cada valor rolado a apenas um atributo.</div>
+
+        <form action="/distribuir" method="post">
+            {% for atributo in atributos_nomes %}
+            <label for="{{ atributo }}">Escolha um valor para {{ atributo.capitalize() }}:</label>
+            <select name="{{ atributo }}" id="{{ atributo }}" required>
+                {% for rolagem in rolagens %}
+                <option value="{{ rolagem }}">{{ rolagem }}</option>
+                {% endfor %}
+            </select>
+            {% endfor %}
+            <button type="submit">Finalizar Criação</button>
+        </form>
+    </div>
+</body>
+</html>

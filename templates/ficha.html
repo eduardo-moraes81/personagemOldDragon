@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Ficha de {{ personagem.nome }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container ficha">
+        <h1>Ficha de Personagem</h1>
+        <div class="header">
+            <p><strong>Nome:</strong> {{ personagem.nome }}</p>
+            <p><strong>Raça:</strong> {{ personagem.raca.nome }} | <strong>Classe:</strong> {{ personagem.classe.nome }}</p>
+            <p><strong>Alinhamento Base:</strong> {{ personagem.raca.alinhamento_base }}</p>
+        </div>
+
+        <div class="section">
+            <h2>Atributos</h2>
+            <ul>
+                <li><strong>Força:</strong> {{ personagem.atributos.forca }} (Mod: {{ personagem.atributos.get_modificador(personagem.atributos.forca)|string|replace('-', '&#8722;') | safe }})</li>
+                <li><strong>Destreza:</strong> {{ personagem.atributos.destreza }} (Mod: {{ personagem.atributos.get_modificador(personagem.atributos.destreza)|string|replace('+', '')|replace('-', '&#8722;') | safe }})</li>
+                <li><strong>Constituição:</strong> {{ personagem.atributos.constituicao }} (Mod: {{ personagem.atributos.get_modificador(personagem.atributos.constituicao)|string|replace('+', '')|replace('-', '&#8722;') | safe }})</li>
+                <li><strong>Inteligência:</strong> {{ personagem.atributos.inteligencia }} (Mod: {{ personagem.atributos.get_modificador(personagem.atributos.inteligencia)|string|replace('+', '')|replace('-', '&#8722;') | safe }})</li>
+                <li><strong>Sabedoria:</strong> {{ personagem.atributos.sabedoria }} (Mod: {{ personagem.atributos.get_modificador(personagem.atributos.sabedoria)|string|replace('+', '')|replace('-', '&#8722;') | safe }})</li>
+                <li><strong>Carisma:</strong> {{ personagem.atributos.carisma }} (Mod: {{ personagem.atributos.get_modificador(personagem.atributos.carisma)|string|replace('+', '')|replace('-', '&#8722;') | safe }})</li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h2>Stats de Combate</h2>
+             <ul>
+                <li><strong>Pontos de Vida (PV):</strong> {{ personagem.pontos_de_vida }}</li>
+                <li><strong>Classe de Armadura (CA):</strong> {{ personagem.classe_de_armadura }}</li>
+                <li><strong>Ataque Corpo a Corpo:</strong> {{ personagem.base_ataque_corpo_a_corpo }}</li>
+                <li><strong>Ataque à Distância:</strong> {{ personagem.base_ataque_distancia }}</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Habilidades Especiais</h2>
+            <h3>Habilidades de Raça ({{personagem.raca.nome}})</h3>
+            <p class="habilidades">{{ personagem.raca.get_habilidades_especiais() }}</p>
+
+            <h3>Habilidades de Classe ({{personagem.classe.nome}})</h3>
+            <p class="habilidades">{{ personagem.classe.get_habilidades_especiais() }}</p>
+        </div>
+        
+        <a href="/" class="button-link">Criar Novo Personagem</a>
+    </div>
+</body>
+</html>

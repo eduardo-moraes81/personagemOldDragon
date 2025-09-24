@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Gerador de Personagem</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Gerador de Personagem - Old Dragon</h1>
+        <form action="/" method="post">
+            <label for="nome">Nome do Personagem:</label>
+            <input type="text" id="nome" name="nome" required>
+
+            <fieldset>
+                <legend>Método de Geração de Atributos</legend>
+
+                <label for="metodo-classico">Clássico (3d6, em ordem)</label>
+                <input type="radio" id="metodo-classico" name="metodo_atributos" value="classico" checked>
+                
+                <label for="metodo-aventureiro">Aventureiro (3d6, distribua)</label>
+                <input type="radio" id="metodo-aventureiro" name="metodo_atributos" value="aventureiro">
+              
+                <label for="metodo-heroico">Heróico (4d6 remove menor, distribua)</label>
+                <input type="radio" id="metodo-heroico" name="metodo_atributos" value="heroico">
+            </fieldset>
+
+            <label for="raca">Escolha sua Raça:</label>
+            <select id="raca" name="raca">
+                {% for raca in racas %}
+                <option value="{{ raca.nome }}">{{ raca.nome }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="classe">Escolha sua Classe:</label>
+            <select id="classe" name="classe">
+                {% for classe in classes %}
+                <option value="{{ classe.nome }}">{{ classe.nome }}</option>
+                {% endfor %}
+            </select>
+            
+            <button type="submit" id="submit-button">Gerar Personagem</button>
+        </form>
+    </div>
+
+    <script>
+        // Encontra os elementos do formulário que precisamos manipular
+        const submitButton = document.getElementById('submit-button');
+        const radioButtons = document.querySelectorAll('input[name="metodo_atributos"]');
+
+        // Função para atualizar o texto do botão
+        function atualizarTextoBotao() {
+            // Pega o valor do radio button que está selecionado
+            const metodoSelecionado = document.querySelector('input[name="metodo_atributos"]:checked').value;
+
+            if (metodoSelecionado === 'classico') {
+                submitButton.textContent = 'Gerar Personagem';
+            } else {
+                submitButton.textContent = 'Rolar Dados e Distribuir';
+            }
+        }
+
+        // Adiciona um "ouvinte" que chama a função sempre que uma opção for trocada
+        radioButtons.forEach(radio => {
+            radio.addEventListener('change', atualizarTextoBotao);
+        });
+
+        // Chama a função uma vez no início para garantir que o texto esteja correto
+        atualizarTextoBotao();
+    </script>
+
+</body>
+</html>

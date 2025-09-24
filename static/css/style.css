@@ -1,0 +1,117 @@
+/* static/css/style.css */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px;
+}
+
+.container {
+    background: #fff;
+    padding: 20px 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 600px;
+}
+
+h1, h2, h3 {
+    color: #5a2a2a;
+}
+
+form label, form legend {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input[type="text"], select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+}
+
+button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-top: 20px;
+    background-color: #8b4513;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #a0522d;
+}
+
+.ficha .header {
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+.ficha .section {
+    margin-bottom: 20px;
+}
+
+.ficha ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.habilidades {
+    white-space: pre-wrap; 
+    background-color: #fafafa;
+    border-left: 3px solid #8b4513;
+    padding: 10px;
+}
+
+.button-link {
+    display: inline-block;
+    text-align: center;
+    width: calc(100% - 20px);
+    padding: 10px;
+    margin-top: 20px;
+    background-color: #555;
+    color: white;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 16px;
+}
+.button-link:hover {
+    background-color: #777;
+}
+
+.warning {
+    color: #8a6d3b;
+    background-color: #fcf8e3;
+    border: 1px solid #faebcc;
+    padding: 10px;
+    border-radius: 4px;
+    margin: 15px 0;
+}
+
+/* ATUALIZADO: Estilo para as mensagens flash de erro */
+.alert {
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.alert-error {
+    color: #a94442;
+    background-color: #f2dede;
+    border-color: #ebccd1;
+}
